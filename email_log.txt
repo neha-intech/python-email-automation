@@ -1,0 +1,6 @@
+2026-03-20 12:04:04,459 [INFO] [1/1] Sending to Neha Singh <livingnotes23@gmail.com>
+2026-03-20 12:12:24,832 [INFO] 1 recipient(s) loaded
+2026-03-20 12:12:24,832 [INFO] [1/1] Sending to Neha Singh <livingnotes23@gmail.com>
+2026-03-20 12:12:30,353 [INFO] Sent to livingnotes23@gmail.com
+2026-03-20 12:12:31,354 [INFO] Success: 1 | Failed: 0
+2026-03-20 12:12:31,357 [INFO] Report saved: report_20260320_121231.csv

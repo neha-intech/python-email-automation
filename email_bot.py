@@ -5,7 +5,7 @@ from email.mime.base import MIMEBase
 from email import encoders
 from datetime import datetime
 
-# ── Logging setup ──
+# Logging setup
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
@@ -13,10 +13,10 @@ logging.basicConfig(
 )
 log = logging.getLogger(__name__)
 
-# ── Config (fill your details) ──
+# Config
 CONFIG = {
-    "sender"      : "your_email@gmail.com",
-    "app_password": "xxxx xxxx xxxx xxxx",   # Gmail App Password
+    "sender"      : "livingnotes23@gmail.com",
+    "app_password": "bjhtgnnbnkjljhgh",
     "smtp_host"   : "smtp.gmail.com",
     "smtp_port"   : 587,
     "retries"     : 3,
@@ -25,7 +25,7 @@ CONFIG = {
 
 SUBJECT    = "Hello {name}, here's your report!"
 BODY       = "Hi {name},\n\nPlease find the attached report.\n\nRegards,\nTeam"
-ATTACHMENT = None          # Set file path e.g. "report.pdf" or None
+ATTACHMENT = None
 CSV_FILE   = "recipients.csv"
 
 
@@ -50,13 +50,13 @@ def send_email(msg, to):
                 s.starttls()
                 s.login(CONFIG["sender"], CONFIG["app_password"])
                 s.sendmail(CONFIG["sender"], to, msg.as_string())
-            log.info(f"✅ Sent to {to}")
+            log.info(f"Sent to {to}")
             return "SUCCESS"
         except smtplib.SMTPAuthenticationError:
-            log.error("❌ Auth failed! Check email/app password.")
+            log.error("Auth failed! Check email/app password.")
             return "AUTH_ERROR"
         except Exception as e:
-            log.warning(f"⚠️  Attempt {attempt}/{CONFIG['retries']} failed: {e}")
+            log.warning(f"Attempt {attempt}/{CONFIG['retries']} failed: {e}")
             if attempt < CONFIG["retries"]:
                 time.sleep(CONFIG["retry_delay"])
     return "FAILED"
@@ -69,7 +69,7 @@ def main():
     with open(CSV_FILE, newline="", encoding="utf-8") as f:
         recipients = list(csv.DictReader(f))
 
-    log.info(f"📋 {len(recipients)} recipient(s) loaded")
+    log.info(f"{len(recipients)} recipient(s) loaded")
     results, success = [], 0
 
     for i, row in enumerate(recipients, 1):
@@ -81,14 +81,13 @@ def main():
         if status == "SUCCESS": success += 1
         time.sleep(1)
 
-    log.info(f"\n✅ Success: {success} | ❌ Failed: {len(recipients)-success}")
+    log.info(f"Success: {success} | Failed: {len(recipients)-success}")
 
-    # Save report
     report = f"report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
     with open(report, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=["name","email","status","time"])
         writer.writeheader(); writer.writerows(results)
-    log.info(f"📄 Report saved: {report}")
+    log.info(f"Report saved: {report}")
 
 
 if __name__ == "__main__":
